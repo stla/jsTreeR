@@ -331,12 +331,19 @@ HTMLWidgets.widget({
             var node = data.node;
             var nodeText = node.text;
             var newPath = newInstance.get_path(node);
-            var oldPath = oldInstance
-              .get_path(data.old_parent)
-              .concat(nodeText);
+            var oldParentPath = oldInstance.get_path(data.old_parent) || [];
+            var oldPath = oldParentPath.concat(nodeText);
             Shiny.setInputValue("jsTreeMoved:jsTreeR.copied", {
-              from: { instance: oldInstanceId, path: oldPath },
-              to: { instance: newInstanceId, path: newPath }
+              from: {
+                instance: oldInstanceId,
+                path: oldPath,
+                position: data.old_position
+              },
+              to: {
+                instance: newInstanceId,
+                path: newPath,
+                position: data.position
+              }
             }, {priority: "event"});
             if(data.is_multi) { // ??
               setShinyValue(oldInstance, checkboxes);
